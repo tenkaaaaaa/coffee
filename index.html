@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Brew & Bean Café</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -35,6 +35,7 @@
             align-items: center;
             padding: 20px 0;
             border-bottom: 2px solid #8b4513;
+            flex-wrap: wrap;
         }
         
         .cafe-logo {
@@ -57,8 +58,9 @@
         
         .cafe-nav ul {
             display: flex;
-            gap: 30px;
+            gap: 20px;
             list-style: none;
+            flex-wrap: wrap;
         }
         
         .cafe-nav a {
@@ -69,6 +71,7 @@
             transition: all 0.3s;
             position: relative;
             padding: 5px 0;
+            white-space: nowrap;
         }
         
         .cafe-nav a::after {
@@ -114,24 +117,25 @@
         .hero-section {
             display: flex;
             align-items: center;
-            gap: 50px;
-            padding: 60px 0;
-            animation: fadeInUp 1s ease-out;
+            gap: 40px;
+            padding: 40px 0;
+            flex-wrap: wrap;
         }
         
         .hero-content {
             flex: 1;
+            min-width: 300px;
         }
         
         .hero-content h2 {
-            font-size: 3rem;
+            font-size: clamp(2rem, 5vw, 3rem);
             color: #5d4037;
             margin-bottom: 20px;
             line-height: 1.2;
         }
         
         .hero-content p {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 2vw, 1.2rem);
             color: #795548;
             line-height: 1.6;
             margin-bottom: 30px;
@@ -139,6 +143,7 @@
         
         .hero-image {
             flex: 1;
+            min-width: 300px;
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
@@ -165,7 +170,7 @@
             background-color: #8b4513;
             color: white;
             border: none;
-            padding: 15px 35px;
+            padding: 15px 30px;
             font-size: 1.1rem;
             border-radius: 50px;
             cursor: pointer;
@@ -201,14 +206,14 @@
         
         .features {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            padding: 60px 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 0;
         }
         
         .feature-card {
             background-color: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 10px;
             text-align: center;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
@@ -241,7 +246,7 @@
         .feature-icon {
             font-size: 2.5rem;
             color: #8b4513;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             transition: transform 0.3s;
         }
         
@@ -252,201 +257,7 @@
         .feature-card h3 {
             color: #5d4037;
             margin-bottom: 15px;
-        }
-        
-        /* Menu Section */
-        .menu-section {
-            padding: 60px 0;
-        }
-        
-        .menu-section h2 {
-            font-size: 2.5rem;
-            color: #8b4513;
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-        
-        .menu-section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background-color: #8b4513;
-        }
-        
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
-        }
-        
-        .menu-item {
-            background-color: white;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            transition: all 0.3s;
-        }
-        
-        .menu-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-        
-        .menu-icon {
-            font-size: 2.5rem;
-            color: #8b4513;
-        }
-        
-        .menu-content h3 {
-            color: #5d4037;
-            margin-bottom: 10px;
-        }
-        
-        .menu-content p {
-            color: #795548;
-            margin-bottom: 10px;
-        }
-        
-        .price {
-            color: #8b4513;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        
-        /* About Section */
-        .about-section {
-            padding: 60px 0;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-text h2 {
-            font-size: 2.5rem;
-            color: #8b4513;
-            margin-bottom: 25px;
-        }
-        
-        .about-text p {
-            font-size: 1.2rem;
-            color: #795548;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        
-        .about-image {
-            flex: 1;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .about-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s;
-        }
-        
-        .about-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        /* Contact Section */
-        .contact-section {
-            padding: 60px 0;
-        }
-        
-        .contact-content {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 50px;
-        }
-        
-        .contact-info h2 {
-            font-size: 2.5rem;
-            color: #8b4513;
-            margin-bottom: 25px;
-        }
-        
-        .contact-info p {
-            font-size: 1.2rem;
-            color: #795548;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .contact-info i {
-            color: #8b4513;
-            font-size: 1.5rem;
-            width: 30px;
-        }
-        
-        .contact-form {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #5d4037;
-            font-weight: 600;
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-        
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #8b4513;
-        }
-        
-        .submit-btn {
-            background-color: #8b4513;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .submit-btn:hover {
-            background-color: #a0522d;
+            font-size: 1.3rem;
         }
         
         /* Valentine's Phase Styling - Initially Hidden */
@@ -459,77 +270,86 @@
             background: linear-gradient(135deg, #ffafcc, #ff006e, #8338ec);
             display: none;
             justify-content: center;
-            align-items: center;
-            padding: 20px;
+            align-items: flex-start; /* Changed from center to flex-start for mobile */
+            padding: 10px;
             z-index: 100;
-            overflow-y: auto;
+            overflow-y: auto; /* Allow scrolling */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
         }
         
         .invitation-card {
-            max-width: 900px;
+            max-width: 95%;
             width: 100%;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            overflow: visible; /* Changed from hidden to visible */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
             position: relative;
             animation: cardAppear 1s ease-out;
+            margin: 10px 0 30px 0; /* Added bottom margin for mobile */
         }
         
         .invitation-header {
             background: linear-gradient(to right, #ff006e, #8338ec);
-            padding: 40px;
+            padding: 25px 15px;
             text-align: center;
             color: white;
             position: relative;
             overflow: hidden;
+            border-radius: 20px 20px 0 0;
         }
         
         .invitation-header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 8px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
             animation: pulseText 2s infinite;
+            padding: 0 5px;
+            line-height: 1.2;
         }
         
         .invitation-header p {
-            font-size: 1.3rem;
+            font-size: clamp(1rem, 3vw, 1.2rem);
             opacity: 0.9;
+            padding: 0 5px;
+            line-height: 1.3;
         }
         
         .invitation-content {
-            padding: 50px;
+            padding: 25px 15px;
             text-align: center;
+            overflow: visible; /* Ensure content is visible */
         }
         
         .personal-message {
-            font-size: 1.5rem;
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
             color: #333;
-            line-height: 1.6;
-            margin-bottom: 40px;
+            line-height: 1.4;
+            margin-bottom: 25px;
             position: relative;
-            padding: 20px;
+            padding: 20px 15px;
             background-color: rgba(255, 245, 247, 0.7);
             border-radius: 15px;
+            overflow: visible; /* Ensure text is visible */
         }
         
         .personal-message::before {
             content: '"';
-            font-size: 5rem;
+            font-size: clamp(2.5rem, 8vw, 4rem);
             color: #ffafcc;
             position: absolute;
-            top: -20px;
-            left: 10px;
+            top: -15px;
+            left: 8px;
             opacity: 0.5;
         }
         
         .personal-message::after {
             content: '"';
-            font-size: 5rem;
+            font-size: clamp(2.5rem, 8vw, 4rem);
             color: #ffafcc;
             position: absolute;
-            bottom: -40px;
-            right: 10px;
+            bottom: -35px;
+            right: 8px;
             opacity: 0.5;
         }
         
@@ -537,15 +357,15 @@
         .interactive-elements {
             display: flex;
             justify-content: center;
-            gap: 40px;
-            margin: 50px 0;
+            gap: 15px;
+            margin: 25px 0;
             flex-wrap: wrap;
         }
         
         .interactive-item {
-            width: 200px;
-            height: 200px;
-            border-radius: 20px;
+            width: 140px;
+            height: 140px;
+            border-radius: 15px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -554,7 +374,29 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 480px) {
+            .interactive-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .interactive-item {
+                width: 105px;
+                height: 105px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .interactive-item {
+                width: 90px;
+                height: 90px;
+                gap: 5px;
+            }
         }
         
         .cake-item {
@@ -573,14 +415,20 @@
         }
         
         .interactive-item:hover {
-            transform: translateY(-10px) scale(1.05);
+            transform: translateY(-8px) scale(1.05);
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
         }
         
         .item-icon {
-            font-size: 4.5rem;
-            margin-bottom: 15px;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 8px;
             transition: all 0.4s ease;
+        }
+        
+        @media (max-width: 320px) {
+            .item-icon {
+                margin-bottom: 5px;
+            }
         }
         
         .cake-icon {
@@ -596,49 +444,64 @@
         }
         
         .item-label {
-            font-size: 1.3rem;
+            font-size: clamp(0.8rem, 2.2vw, 1rem);
             font-weight: bold;
             color: #333;
-            background-color: rgba(255, 255, 255, 0.8);
-            padding: 5px 15px;
-            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            line-height: 1.2;
+        }
+        
+        @media (max-width: 320px) {
+            .item-label {
+                padding: 3px 8px;
+                font-size: 0.75rem;
+            }
         }
         
         .question-box {
             background: linear-gradient(to right, #ffafcc, #ffccd5);
-            padding: 30px;
-            border-radius: 20px;
-            margin: 40px 0;
+            padding: 20px 15px;
+            border-radius: 15px;
+            margin: 25px 0;
             position: relative;
             border: 3px solid white;
             box-shadow: 0 10px 20px rgba(255, 0, 110, 0.1);
         }
         
         .question-box h3 {
-            font-size: 2.2rem;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
             color: #ff006e;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            line-height: 1.2;
         }
         
         .question-box p {
-            font-size: 1.4rem;
+            font-size: clamp(1rem, 2.8vw, 1.2rem);
             color: #5a5a5a;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            line-height: 1.3;
         }
         
         .highlight {
             background-color: white;
-            padding: 20px 30px;
-            border-radius: 15px;
-            font-size: 2rem;
+            padding: 16px 12px;
+            border-radius: 12px;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
             font-weight: bold;
             color: #ff006e;
-            margin: 20px 0;
+            margin: 12px 0;
             display: inline-block;
             border: 3px dashed #ffafcc;
             animation: bounce 1.5s infinite;
             cursor: pointer;
             transition: all 0.3s;
+            text-align: center;
+            max-width: 95%;
+            line-height: 1.3;
         }
         
         .highlight:hover {
@@ -649,25 +512,45 @@
         .interactive-buttons {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin: 40px 0;
+            gap: 15px;
+            margin: 25px 0;
             flex-wrap: wrap;
         }
         
         .invite-btn {
-            padding: 20px 50px;
-            font-size: 1.5rem;
+            padding: 16px 20px;
+            font-size: clamp(1rem, 2.8vw, 1.2rem);
             border: none;
             border-radius: 50px;
             cursor: pointer;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            gap: 8px;
             transition: all 0.3s;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
+            min-width: 180px;
+            text-align: center;
+            flex: 1;
+            max-width: 280px;
+        }
+        
+        @media (max-width: 380px) {
+            .invite-btn {
+                min-width: 160px;
+                padding: 14px 18px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .invite-btn {
+                min-width: 140px;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
         }
         
         .invite-btn::before {
@@ -706,17 +589,19 @@
         }
         
         .response-area {
-            min-height: 200px;
-            margin-top: 30px;
+            min-height: 130px;
+            margin-top: 20px;
         }
         
         .response {
-            padding: 30px;
-            border-radius: 20px;
-            font-size: 1.8rem;
+            padding: 20px 15px;
+            border-radius: 15px;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
             font-weight: bold;
             display: none;
             animation: fadeInUp 1s ease-out;
+            text-align: center;
+            line-height: 1.3;
         }
         
         .yes-response {
@@ -743,34 +628,54 @@
         }
         
         .cake-layer {
-            width: 120px;
-            height: 30px;
+            width: 70px;
+            height: 18px;
             background-color: #ffafcc;
-            border-radius: 10px;
-            margin-bottom: -15px;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            margin-bottom: -8px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
             transition: all 0.3s;
             position: relative;
             z-index: 2;
         }
         
+        @media (max-width: 480px) {
+            .cake-layer {
+                width: 60px;
+                height: 15px;
+                margin-bottom: -6px;
+            }
+        }
+        
         .cake-layer:nth-child(2) {
-            width: 140px;
+            width: 85px;
             background-color: #ff8fab;
             z-index: 1;
         }
         
+        @media (max-width: 480px) {
+            .cake-layer:nth-child(2) {
+                width: 75px;
+            }
+        }
+        
         .cake-layer:nth-child(3) {
-            width: 160px;
+            width: 100px;
             background-color: #ff6b8b;
             z-index: 0;
         }
         
+        @media (max-width: 480px) {
+            .cake-layer:nth-child(3) {
+                width: 90px;
+            }
+        }
+        
         .cake-topper {
-            font-size: 2rem;
+            font-size: 1.2rem;
             color: #ff2e63;
             position: absolute;
-            top: -30px;
+            top: -15px;
             z-index: 10;
             transition: all 0.3s;
         }
@@ -787,7 +692,7 @@
         
         .flower {
             position: absolute;
-            font-size: 2.5rem;
+            font-size: 1.5rem;
             color: #4caf50;
             opacity: 0;
             transition: all 0.5s;
@@ -810,7 +715,7 @@
         
         .chocolate-piece {
             position: absolute;
-            font-size: 1.5rem;
+            font-size: 1rem;
             color: #8d6e63;
             opacity: 0;
             transition: all 0.5s;
@@ -818,7 +723,7 @@
         
         .chocolate-piece.reveal {
             opacity: 1;
-            transform: translateY(-20px);
+            transform: translateY(-12px);
         }
         
         .floating-hearts {
@@ -832,15 +737,15 @@
         
         .heart {
             position: absolute;
-            font-size: 2rem;
+            font-size: 1.2rem;
             color: #ff006e;
             animation: floatHeart 5s linear infinite;
         }
         
         .confetti {
             position: fixed;
-            width: 15px;
-            height: 15px;
+            width: 10px;
+            height: 10px;
             opacity: 0;
             z-index: 1000;
             pointer-events: none;
@@ -858,8 +763,8 @@
         
         .sparkle {
             position: absolute;
-            width: 20px;
-            height: 20px;
+            width: 12px;
+            height: 12px;
             background-color: gold;
             clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
             opacity: 0;
@@ -883,10 +788,12 @@
         
         .transition-text {
             color: white;
-            font-size: 4rem;
+            font-size: clamp(2rem, 7vw, 3.5rem);
             font-weight: bold;
             text-align: center;
             text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            line-height: 1.2;
         }
         
         /* Animations */
@@ -907,7 +814,7 @@
         
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+            50% { transform: translateY(-8px); }
         }
         
         @keyframes floatHeart {
@@ -920,69 +827,111 @@
             50% { opacity: 1; transform: scale(1); }
         }
         
-        /* Media Queries */
-        @media (max-width: 992px) {
-            .menu-grid, .contact-content {
-                grid-template-columns: 1fr;
+        /* Extra small screens optimization */
+        @media (max-width: 350px) {
+            .cafe-logo h1 {
+                font-size: 1.8rem;
             }
             
-            .features {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        @media (max-width: 768px) {
             .cafe-nav ul {
-                flex-direction: column;
-                gap: 15px;
+                gap: 10px;
             }
             
-            .hero-section, .about-content {
-                flex-direction: column;
-                text-align: center;
+            .cafe-nav a {
+                font-size: 1rem;
             }
             
-            .features {
-                grid-template-columns: 1fr;
+            .invitation-header {
+                padding: 20px 12px;
             }
             
-            .invitation-header h1 {
-                font-size: 2.5rem;
+            .invitation-content {
+                padding: 20px 12px;
             }
             
-            .interactive-buttons {
-                flex-direction: column;
-                align-items: center;
+            .personal-message {
+                padding: 18px 12px;
+                font-size: 1rem;
             }
             
-            .invite-btn {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
+            .personal-message::before {
+                top: -12px;
+                left: 6px;
             }
             
-            .interactive-elements {
-                gap: 20px;
-            }
-            
-            .interactive-item {
-                width: 160px;
-                height: 160px;
+            .personal-message::after {
+                bottom: -28px;
+                right: 6px;
             }
         }
         
-        @media (max-width: 480px) {
-            .content {
-                padding: 25px;
-            }
-            
-            .header {
-                padding: 20px;
-            }
-            
-            .invitation-card, .question-box {
-                padding: 20px;
-            }
+        /* Menu Section Styles */
+        .menu-section {
+            padding: 40px 0;
+        }
+        
+        .menu-section h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: #8b4513;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .menu-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #8b4513;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-icon {
+            font-size: 2rem;
+            color: #8b4513;
+        }
+        
+        .menu-content h3 {
+            color: #5d4037;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .menu-content p {
+            color: #795548;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .price {
+            color: #8b4513;
+            font-weight: bold;
+            font-size: 1.1rem;
         }
     </style>
 </head>
@@ -991,7 +940,7 @@
     <div class="cafe-container" id="cafeContainer">
         <header class="cafe-header">
             <div class="cafe-logo" id="homeBtn">
-                <i class="fas fa-coffee" style="font-size: 2.5rem; color: #8b4513;"></i>
+                <i class="fas fa-coffee" style="font-size: 2rem; color: #8b4513;"></i>
                 <h1>Brew & Bean Café</h1>
             </div>
             <nav class="cafe-nav">
@@ -1092,63 +1041,13 @@
                 </div>
             </div>
         </section>
-        
-        <!-- About Section -->
-        <section class="cafe-section" id="about-section">
-            <div class="about-section">
-                <div class="about-content">
-                    <div class="about-text">
-                        <h2>Our Story</h2>
-                        <p>Founded in 2015, Brew & Bean Café started as a small neighborhood coffee shop with a big dream: to create a community space where people could enjoy exceptional coffee and meaningful connections.</p>
-                        <p>Today, we continue to roast our beans in small batches, source our ingredients locally, and train our baristas to craft the perfect cup for every customer.</p>
-                        <p>We believe that great coffee brings people together, and we're proud to be a part of your daily routine and special moments.</p>
-                    </div>
-                    <div class="about-image">
-                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Café interior with people">
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Contact Section -->
-        <section class="cafe-section" id="contact-section">
-            <div class="contact-section">
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <h2>Visit Us</h2>
-                        <p><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Beanville</p>
-                        <p><i class="fas fa-phone"></i> (123) 456-7890</p>
-                        <p><i class="fas fa-envelope"></i> hello@brewandbean.com</p>
-                        <p><i class="fas fa-clock"></i> Mon-Fri: 7am-9pm, Sat-Sun: 8am-10pm</p>
-                    </div>
-                    <div class="contact-form">
-                        <h2>Get in Touch</h2>
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" rows="4" required></textarea>
-                            </div>
-                            <button type="submit" class="submit-btn">Send Message</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
     </div>
     
     <!-- Transition Overlay -->
     <div class="transition-overlay" id="transitionOverlay">
         <div class="transition-text">
             <p>Something special for you...</p>
-            <i class="fas fa-heart" style="margin-top: 20px; display: block;"></i>
+            <i class="fas fa-heart" style="margin-top: 15px; display: block; font-size: 2.5rem;"></i>
         </div>
     </div>
     
@@ -1164,7 +1063,7 @@
             
             <div class="invitation-content">
                 <div class="personal-message">
-                    I was actually thinking... since Saturday is Valentine's Day, maybe we could hang out and have fun together? I wanted to ask you in a memorable way.
+                    I was actually thinking... since this weekend is Valentine's Day, maybe we could turn a regular coffee hangout into something a bit more special? I wanted to ask you in a memorable way.
                 </div>
                 
                 <div class="interactive-elements">
@@ -1197,21 +1096,21 @@
                 
                 <div class="question-box">
                     <h3>So here's the real question...</h3>
-                    <p>Would you like to make this Saturday special with me?</p>
+                    <p>Would you like to make this weekend special with me?</p>
                     
                     <div class="highlight" id="highlightQuestion">
-                        <i class="fas fa-heart"></i> Are you free this Saturday? <i class="fas fa-heart"></i>
+                        <i class="fas fa-heart"></i> Are you available on Saturday or Sunday? <i class="fas fa-heart"></i>
                     </div>
                     
-                    <p>It would mean a lot to share this day with someone as special as you!</p>
+                    <p>It would mean a lot to share Valentine's weekend with someone as special as you!</p>
                 </div>
                 
                 <div class="interactive-buttons">
                     <button class="invite-btn btn-yes" id="valentineYesBtn">
-                        <i class="fas fa-heart"></i> Absolutely! I'd love to
+                        <i class="fas fa-heart"></i> Yes, I'd love to!
                     </button>
                     <button class="invite-btn btn-no" id="valentineNoBtn">
-                        <i class="fas fa-heart-broken"></i> Sorry, I can't make it
+                        <i class="fas fa-heart-broken"></i> Sorry, I can't
                     </button>
                 </div>
                 
@@ -1232,7 +1131,6 @@
             const navLinks = document.querySelectorAll('.cafe-nav a');
             const homeBtn = document.getElementById('homeBtn');
             const visitUsBtn = document.getElementById('visitUsBtn');
-            const contactForm = document.getElementById('contactForm');
             
             // Transition Variables
             const transitionOverlay = document.getElementById('transitionOverlay');
@@ -1283,44 +1181,11 @@
                 navLinks[0].classList.add('active');
             });
             
-            // Contact form submission
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('Thank you for your message! We\'ll get back to you soon.');
-                contactForm.reset();
-            });
-            
-            // Make café feature cards interactive
-            document.querySelectorAll('.feature-card').forEach(card => {
-                card.addEventListener('click', function() {
-                    this.style.transform = 'translateY(-10px) scale(1.02)';
-                    this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
-                    
-                    setTimeout(() => {
-                        this.style.transform = 'translateY(-10px)';
-                        this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
-                    }, 300);
-                });
-            });
-            
-            // Make menu items interactive
-            document.querySelectorAll('.menu-item').forEach(item => {
-                item.addEventListener('click', function() {
-                    this.style.transform = 'translateY(-5px) scale(1.02)';
-                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.15)';
-                    
-                    setTimeout(() => {
-                        this.style.transform = 'translateY(-5px)';
-                        this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
-                    }, 300);
-                });
-            });
-            
             // Create floating hearts
             function createFloatingHearts() {
                 floatingHearts.innerHTML = '';
                 
-                for (let i = 0; i < 15; i++) {
+                for (let i = 0; i < 10; i++) {
                     const heart = document.createElement('div');
                     heart.classList.add('heart');
                     heart.innerHTML = '<i class="fas fa-heart"></i>';
@@ -1332,7 +1197,7 @@
                     heart.style.animationDelay = `${Math.random() * 5}s`;
                     
                     // Random size
-                    const size = Math.random() * 2 + 1;
+                    const size = Math.random() * 1.2 + 0.8;
                     heart.style.fontSize = `${size}rem`;
                     
                     floatingHearts.appendChild(heart);
@@ -1343,7 +1208,7 @@
             function createSparkles() {
                 specialEffects.innerHTML = '';
                 
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 12; i++) {
                     const sparkle = document.createElement('div');
                     sparkle.classList.add('sparkle');
                     
@@ -1362,7 +1227,7 @@
             function createConfetti() {
                 const colors = ['#ff006e', '#ff8fab', '#4cc9f0', '#8338ec', '#ffd166'];
                 
-                for (let i = 0; i < 150; i++) {
+                for (let i = 0; i < 80; i++) {
                     const confetti = document.createElement('div');
                     confetti.classList.add('confetti');
                     
@@ -1377,8 +1242,8 @@
                     if (Math.random() > 0.5) {
                         confetti.style.borderRadius = '50%';
                     } else {
-                        confetti.style.width = '10px';
-                        confetti.style.height = '20px';
+                        confetti.style.width = '6px';
+                        confetti.style.height = '12px';
                     }
                     
                     document.body.appendChild(confetti);
@@ -1414,13 +1279,13 @@
                     // First click - stack layers
                     cakeLayers.forEach((layer, index) => {
                         setTimeout(() => {
-                            layer.style.transform = 'translateY(-20px)';
-                            layer.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                            layer.style.transform = 'translateY(-12px)';
+                            layer.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
                         }, index * 200);
                     });
                     
                     setTimeout(() => {
-                        cakeTopper.style.transform = 'translateY(-10px) scale(1.3)';
+                        cakeTopper.style.transform = 'translateY(-6px) scale(1.3)';
                     }, 600);
                     
                     // Change cake item appearance
@@ -1430,25 +1295,25 @@
                     // Second click - add candles
                     cakeTopper.innerHTML = '<i class="fas fa-fire"></i>';
                     cakeTopper.style.color = '#ffd166';
-                    cakeTopper.style.fontSize = '2.5rem';
-                    cakeTopper.style.transform = 'translateY(-10px) scale(1.5)';
+                    cakeTopper.style.fontSize = '1.5rem';
+                    cakeTopper.style.transform = 'translateY(-6px) scale(1.5)';
                     
                     // Add sparkle effect
                     createSparkles();
                     
                     // Change cake item appearance again
                     this.style.background = 'linear-gradient(to bottom, #ffb6c1, #ff8fab)';
-                    this.style.boxShadow = '0 15px 30px rgba(255, 0, 110, 0.3)';
+                    this.style.boxShadow = '0 10px 25px rgba(255, 0, 110, 0.3)';
                     
                 } else if (cakeClicked === 3) {
                     // Third click - celebration
                     cakeTopper.innerHTML = '<i class="fas fa-star"></i><i class="fas fa-heart"></i><i class="fas fa-star"></i>';
-                    cakeTopper.style.fontSize = '1.5rem';
+                    cakeTopper.style.fontSize = '1rem';
                     
                     // Make layers bounce
                     cakeLayers.forEach((layer, index) => {
                         setTimeout(() => {
-                            layer.style.transform = 'translateY(-25px)';
+                            layer.style.transform = 'translateY(-15px)';
                         }, index * 100);
                     });
                     
@@ -1459,7 +1324,8 @@
                     this.style.background = 'linear-gradient(to bottom, #ff2e63, #ff006e)';
                     this.style.color = 'white';
                     this.querySelector('.item-label').style.color = 'white';
-                    this.querySelector('.item-label').textContent = 'Cake Celebration!';
+                    this.querySelector('.item-label').textContent = 'Celebration!';
+                    this.querySelector('.item-label').style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
                 }
             });
             
@@ -1472,14 +1338,20 @@
                     // First click - create flowers
                     flowerContainer.innerHTML = '';
                     
-                    for (let i = 0; i < 5; i++) {
+                    const flowerCount = window.innerWidth < 400 ? 3 : 5;
+                    for (let i = 0; i < flowerCount; i++) {
                         const flower = document.createElement('div');
                         flower.classList.add('flower');
                         flower.innerHTML = '<i class="fas fa-spa"></i>';
                         
                         // Random position
-                        flower.style.left = `${20 + (i * 15)}%`;
-                        flower.style.top = `${30 + (i * 10)}%`;
+                        const leftPos = window.innerWidth < 400 ? 
+                            `${20 + (i * 25)}%` : `${20 + (i * 15)}%`;
+                        const topPos = window.innerWidth < 400 ? 
+                            `${30 + (i * 15)}%` : `${30 + (i * 10)}%`;
+                        
+                        flower.style.left = leftPos;
+                        flower.style.top = topPos;
                         
                         // Random color
                         const colors = ['#4caf50', '#81c784', '#a5d6a7', '#ff8fab', '#ffccd5'];
@@ -1498,19 +1370,25 @@
                     
                 } else if (flowerClicked === 2) {
                     // Second click - more flowers
-                    for (let i = 0; i < 5; i++) {
+                    const flowerCount = window.innerWidth < 400 ? 3 : 5;
+                    for (let i = 0; i < flowerCount; i++) {
                         const flower = document.createElement('div');
                         flower.classList.add('flower');
                         flower.innerHTML = '<i class="fas fa-leaf"></i>';
                         
                         // Random position
-                        flower.style.left = `${10 + (i * 18)}%`;
-                        flower.style.top = `${60 + (i * 5)}%`;
+                        const leftPos = window.innerWidth < 400 ? 
+                            `${10 + (i * 30)}%` : `${10 + (i * 18)}%`;
+                        const topPos = window.innerWidth < 400 ? 
+                            `${60 + (i * 8)}%` : `${60 + (i * 5)}%`;
+                        
+                        flower.style.left = leftPos;
+                        flower.style.top = topPos;
                         
                         // Random color
                         const colors = ['#388e3c', '#4caf50', '#66bb6a', '#81c784'];
                         flower.style.color = colors[Math.floor(Math.random() * colors.length)];
-                        flower.style.fontSize = '2rem';
+                        flower.style.fontSize = '1.2rem';
                         
                         flowerContainer.appendChild(flower);
                         
@@ -1530,7 +1408,7 @@
                     flower.innerHTML = '<i class="fas fa-heart"></i>';
                     flower.style.left = '50%';
                     flower.style.top = '50%';
-                    flower.style.fontSize = '4rem';
+                    flower.style.fontSize = '2.5rem';
                     flower.style.color = '#ff006e';
                     flower.style.transform = 'translate(-50%, -50%)';
                     
@@ -1544,7 +1422,8 @@
                     this.style.background = 'linear-gradient(to bottom, #4caf50, #388e3c)';
                     this.style.color = 'white';
                     this.querySelector('.item-label').style.color = 'white';
-                    this.querySelector('.item-label').textContent = 'Flower Bouquet!';
+                    this.querySelector('.item-label').textContent = 'Bouquet!';
+                    this.querySelector('.item-label').style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
                     
                     // Add floating hearts
                     createFloatingHearts();
@@ -1560,13 +1439,16 @@
                     // First click - create chocolate pieces
                     chocolatePieces.innerHTML = '';
                     
-                    for (let i = 0; i < 8; i++) {
+                    const chocolateCount = window.innerWidth < 400 ? 5 : 8;
+                    for (let i = 0; i < chocolateCount; i++) {
                         const chocolate = document.createElement('div');
                         chocolate.classList.add('chocolate-piece');
                         chocolate.innerHTML = '<i class="fas fa-candy-cane"></i>';
                         
                         // Random position
-                        chocolate.style.left = `${10 + (i * 12)}%`;
+                        const leftPos = window.innerWidth < 400 ? 
+                            `${15 + (i * 18)}%` : `${10 + (i * 12)}%`;
+                        chocolate.style.left = leftPos;
                         chocolate.style.top = `${20 + (Math.random() * 60)}%`;
                         
                         // Random color
@@ -1586,19 +1468,22 @@
                     
                 } else if (chocolateClicked === 2) {
                     // Second click - more chocolate pieces
-                    for (let i = 0; i < 6; i++) {
+                    const chocolateCount = window.innerWidth < 400 ? 4 : 6;
+                    for (let i = 0; i < chocolateCount; i++) {
                         const chocolate = document.createElement('div');
                         chocolate.classList.add('chocolate-piece');
                         chocolate.innerHTML = '<i class="fas fa-cube"></i>';
                         
                         // Random position
-                        chocolate.style.left = `${5 + (i * 18)}%`;
+                        const leftPos = window.innerWidth < 400 ? 
+                            `${8 + (i * 25)}%` : `${5 + (i * 18)}%`;
+                        chocolate.style.left = leftPos;
                         chocolate.style.top = `${10 + (Math.random() * 70)}%`;
                         
                         // Random color
                         const colors = ['#d7ccc8', '#bcaaa4', '#a1887f'];
                         chocolate.style.color = colors[Math.floor(Math.random() * colors.length)];
-                        chocolate.style.fontSize = '2rem';
+                        chocolate.style.fontSize = '1.2rem';
                         
                         chocolatePieces.appendChild(chocolate);
                         
@@ -1618,7 +1503,7 @@
                     chocolate.innerHTML = '<i class="fas fa-heart"></i>';
                     chocolate.style.left = '50%';
                     chocolate.style.top = '50%';
-                    chocolate.style.fontSize = '4rem';
+                    chocolate.style.fontSize = '2.5rem';
                     chocolate.style.color = '#ff006e';
                     chocolate.style.transform = 'translate(-50%, -50%)';
                     
@@ -1650,7 +1535,7 @@
                     heart.classList.add('heart');
                     heart.innerHTML = '<i class="fas fa-heart"></i>';
                     heart.style.left = `${Math.random() * 100}%`;
-                    heart.style.fontSize = `${Math.random() * 2 + 1}rem`;
+                    heart.style.fontSize = `${Math.random() * 1.2 + 0.8}rem`;
                     heart.style.color = ['#ff006e', '#ff8fab', '#4cc9f0'][Math.floor(Math.random() * 3)];
                     
                     floatingHearts.appendChild(heart);
@@ -1661,13 +1546,13 @@
                             heart.parentNode.removeChild(heart);
                         }
                     }, 5000);
-                }, 300);
+                }, 400);
             }
             
             // Transition from café to Valentine's invitation after 7 seconds
             setTimeout(() => {
                 startTransition();
-            }, 10000); // 7 seconds
+            }, 7000); // 7 seconds
             
             function startTransition() {
                 // Show transition overlay
@@ -1695,6 +1580,11 @@
                         
                         // Change background color
                         document.body.style.backgroundColor = '#ffafcc';
+                        
+                        // Scroll to top of valentine container for mobile
+                        setTimeout(() => {
+                            valentineContainer.scrollTop = 0;
+                        }, 100);
                     }, 800);
                 }, 2000);
             }
@@ -1713,7 +1603,7 @@
             // Make the highlight question interactive
             highlightQuestion.addEventListener('click', function() {
                 this.style.animation = 'none';
-                this.style.transform = 'scale(1.2) rotate(5deg)';
+                this.style.transform = 'scale(1.05) rotate(3deg)';
                 this.style.backgroundColor = '#ffccd5';
                 this.style.color = '#ff006e';
                 
@@ -1730,9 +1620,9 @@
                     <div class="yes-response">
                         <i class="fas fa-heart"></i> YAY! That makes me so happy! 
                         <br><br>
-                        I'll plan something really special for us. 
+                        I'll plan something really special for us this weekend. 
                         <br><br>
-                        Get ready for an amazing Saturday! 💖
+                        Get ready for an amazing Valentine's weekend! 💖
                     </div>
                 `;
                 valentineResponse.style.display = 'block';
@@ -1745,7 +1635,7 @@
                 this.innerHTML = '<i class="fas fa-star"></i> You\'ve made my day! <i class="fas fa-star"></i>';
                 this.style.background = 'linear-gradient(to right, #ffd166, #ffed4e)';
                 this.style.color = '#333';
-                this.style.transform = 'scale(1.2)';
+                this.style.transform = 'scale(1.05)';
                 
                 // Change the "No" button to a friendly option
                 valentineNoBtn.innerHTML = '<i class="fas fa-heart"></i> Actually, I changed my mind!';
@@ -1753,6 +1643,11 @@
                 
                 // Add more sparkles
                 setInterval(createSparkles, 3000);
+                
+                // Scroll to response on mobile
+                setTimeout(() => {
+                    valentineResponse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
             });
             
             valentineNoBtn.addEventListener('click', function() {
@@ -1795,7 +1690,12 @@
                             heart.parentNode.removeChild(heart);
                         }
                     }, 5000);
-                }, 500);
+                }, 600);
+                
+                // Scroll to response on mobile
+                setTimeout(() => {
+                    valentineResponse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
             });
         });
     </script>
